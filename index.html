@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050b12"><meta name="description" content="TOOLNEX — 51 free browser-based utility tools.">
+<link rel="manifest" href="./manifest.json">
+<title>TOOLNEX — All Tools. One Place.</title>
+<style>
+:root{--bg:#050b12;--panel:#0a1420;--panel2:#0d1b2a;--line:#18334a;--blue:#38bdf8;--cyan:#67e8f9;--muted:#8ba4b8;--text:#e8f6ff;--danger:#fb7185;--good:#4ade80}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -20%,#123c58 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.top{position:sticky;top:0;z-index:5;background:#050b12eF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:1200px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:16px}.logo{font-weight:900;letter-spacing:2px;font-size:22px;color:var(--text)}.logo b{color:var(--blue)}.tag{font-size:10px;color:var(--blue);border:1px solid #1b526d;border-radius:99px;padding:3px 8px}.spacer{flex:1}.nav button,.btn{border:1px solid #24506a;background:#0b1b29;color:var(--text);border-radius:10px;padding:9px 13px}.nav button:hover,.btn:hover{border-color:var(--blue);box-shadow:0 0 16px #38bdf833}.wrap{max-width:1200px;margin:auto;padding:34px 20px 70px}.hero{padding:25px 0 28px}.eyebrow{color:var(--blue);font-size:12px;letter-spacing:3px;font-weight:800}.hero h1{font-size:clamp(34px,6vw,62px);line-height:1.05;margin:12px 0}.hero h1 span{color:var(--blue);text-shadow:0 0 28px #38bdf855}.hero p{color:var(--muted);max-width:650px}.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.stat{background:#0b1b29;border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:#b7d2e4;font-size:13px}
+.searchrow{display:flex;gap:10px;margin:20px 0}.search{flex:1;min-width:0;background:#081521;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:14px 16px;outline:none}.search:focus,input:focus,textarea:focus,select:focus{border-color:var(--blue)!important;box-shadow:0 0 0 3px #38bdf81c}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:22px}.side{align-self:start;position:sticky;top:80px;background:#081521;border:1px solid var(--line);border-radius:15px;padding:12px}.side h3{font-size:11px;color:var(--muted);letter-spacing:2px;padding:0 10px}.cat{display:flex;width:100%;text-align:left;gap:10px;padding:10px;border:0;border-radius:9px;background:transparent;color:#b6c9d8;margin:2px 0}.cat.active,.cat:hover{background:#10304a;color:var(--blue)}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:0 0 13px}.sectionhead h2{font-size:19px;margin:0}.muted{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tool{border:1px solid var(--line);background:linear-gradient(145deg,#0c1a28,#08121d);border-radius:13px;padding:16px;text-align:left;color:var(--text);min-height:112px;transition:.18s}.tool:hover{transform:translateY(-2px);border-color:#2582aa;box-shadow:0 8px 28px #0006,0 0 18px #38bdf814}.tool .ico{font-size:22px}.tool strong{display:block;margin:7px 0 3px}.tool small{color:var(--muted)}
+.view{display:none}.view.active{display:block}.back{margin-bottom:18px}.toolbox{background:#081521;border:1px solid var(--line);border-radius:16px;padding:20px}.toolbox h2{margin:0 0 5px}.field{margin:14px 0}.field label{display:block;color:#b8d0df;font-size:13px;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;background:#050e17;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;outline:none}.field textarea{min-height:140px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.primary{background:linear-gradient(100deg,#0284c7,#22d3ee);color:#00111c;border:0;font-weight:800}.output{white-space:pre-wrap;overflow-wrap:anywhere;background:#030a11;border:1px solid #17344a;border-radius:10px;padding:13px;min-height:48px;margin-top:12px}.note{color:var(--muted);font-size:12px;margin-top:10px}.hidden{display:none!important}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0e2a3d;border:1px solid #26749b;padding:10px 16px;border-radius:10px;z-index:20;display:none}.empty{padding:30px;text-align:center;color:var(--muted)}footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:static;display:flex;overflow:auto;gap:4px}.side h3{display:none}.cat{white-space:nowrap;width:auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.wrap{padding:20px 14px 50px}.nav{padding:12px 14px}.tag{display:none}.grid{grid-template-columns:1fr 1fr;gap:8px}.tool{padding:12px;min-height:105px}.tool small{font-size:11px}.toolbox{padding:15px}.hero{padding-top:15px}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsqr/1.4.0/jsQR.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bwip-js/4.5.1/bwip-js-min.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="nav"><div class="logo">TOOL<b>NEX</b></div><span class="tag">UTILITY SYSTEM v1.0</span><div class="spacer"></div><button id="installBtn" class="hidden">＋ Install</button><button id="favBtn">☆ Favourites</button></div></header>
+<main class="wrap">
+<section id="home" class="view active">
+<div class="hero"><div class="eyebrow">YOUR DIGITAL TOOLBOX</div><h1>All tools.<br><span>One place.</span></h1><p>Fast, free and browser-based utilities. Your text, files and personal preferences stay on your device wherever possible.</p><div class="stats"><span class="stat">⚡ 51 utilities</span><span class="stat">🔒 Browser-first</span><span class="stat">📱 PWA ready</span></div></div>
+<div class="searchrow"><input id="search" class="search" placeholder="Search a tool… e.g. JSON, QR, password" autocomplete="off"><button class="btn" id="clearSearch">Clear</button></div>
+<div class="layout"><aside class="side"><h3>CATEGORIES</h3><button class="cat active" data-cat="All">⌂ All tools</button><button class="cat" data-cat="Text Tools">✎ Text tools</button><button class="cat" data-cat="Developer Tools">⌘ Developer</button><button class="cat" data-cat="Security Tools">◇ Security</button><button class="cat" data-cat="Image Tools">▧ Image</button><button class="cat" data-cat="QR & Barcode">▦ QR & Barcode</button><button class="cat" data-cat="Calculators">＋ Calculators</button><button class="cat" data-cat="Internet & Utility">◎ Internet & Utility</button></aside><section><div class="sectionhead"><h2 id="listTitle">All tools</h2><span class="muted" id="count"></span></div><div id="toolGrid" class="grid"></div><div id="empty" class="empty hidden">No tools found. Try another search.</div></section></div>
+</section>
+<section id="toolView" class="view"><button class="btn back" id="back">← All tools</button><div class="toolbox"><div class="eyebrow" id="toolCategory"></div><h2 id="toolTitle"></h2><p class="muted" id="toolDesc"></p><div id="toolUI"></div></div></section>
+<section id="favourites" class="view"><button class="btn back" id="favBack">← All tools</button><div class="sectionhead"><h2>Favourites</h2></div><div id="favGrid" class="grid"></div><div id="favEmpty" class="empty">No favourites yet. Tap ☆ on a tool to save it here.</div></section>
+</main><footer>TOOLNEX © 2026 · Built for the browser · Your data stays on your device</footer><div class="toast" id="toast"></div>
+<script>
+const categories = [
+["Text Tools","✎",[
+["Word Counter","Count words, characters, sentences and paragraphs."],["Character Counter","Count characters with and without spaces."],["Case Converter","Convert text between common letter cases."],["Text Reverser","Reverse characters or word order."],["Remove Extra Spaces","Clean repeated spaces and blank lines."],["Duplicate Line Remover","Remove repeated lines from text."],["Text to Slug","Create URL-friendly slugs from text."],["Find & Replace","Find text and replace matching content."]],
+["Developer Tools","⌘",[
+["JSON Formatter","Format and validate JSON data."],["JSON Validator","Check whether JSON is valid."],["Base64 Encoder","Encode text into Base64."],["Base64 Decoder","Decode Base64 text."],["URL Encoder","Encode text for safe URLs."],["URL Decoder","Decode URL-encoded text."],["HTML Encoder","Escape HTML special characters."],["HTML Formatter","Indent and format basic HTML."],["Hash Generator","Generate SHA-256 hashes in your browser."]],
+["Security Tools","◇",[
+["Password Generator","Create secure random passwords."],["Password Strength Checker","Estimate password strength locally."],["Random Number Generator","Generate random numbers in a chosen range."],["UUID Generator","Create random UUID v4 identifiers."],["Random String Generator","Generate random alphanumeric strings."],["Passphrase Generator","Create memorable random passphrases."],["SHA-256 Hash Generator","Hash text using SHA-256."]],
+["Image Tools","▧",[
+["Image Compressor","Compress an image in your browser."],["Image Resizer","Resize an image by dimensions."],["Image Cropper","Crop an image using a simple selection."],["Image to Base64","Convert an image to a Base64 data URL."],["Image Format Converter","Convert images to PNG, JPEG or WebP."],["Image Preview","Preview an image file locally."],["Favicon Generator","Create a small PNG icon from an image."]],
+["QR & Barcode","▦",[
+["QR Code Generator","Create a QR code from text or a URL."],["QR Code Scanner","Scan a QR code from an image."],["Barcode Generator","Generate a Code 128 barcode."],["Barcode Reader","Read barcodes from an image (where supported)."]],
+["Calculators","＋",[
+["Standard Calculator","Perform everyday arithmetic."],["Scientific Calculator","Evaluate scientific math expressions."],["Age Calculator","Calculate age from a date of birth."],["Percentage Calculator","Calculate percentages and changes."],["GST Calculator","Calculate GST-inclusive or exclusive amounts."],["BMI Calculator","Calculate body mass index."],["Discount Calculator","Calculate sale price and savings."],["Date Difference Calculator","Find the difference between two dates."]],
+["Internet & Utility","◎",[
+["IP Address Viewer","View your public IP address (requires internet)."],["My Browser Info","Inspect browser and screen details."],["User Agent Viewer","View your browser user-agent string."],["Color Picker","Pick a color and copy its values."],["Color Converter","Convert HEX, RGB and HSL values."],["Unix Timestamp Converter","Convert Unix timestamps and dates."],["Stopwatch","Use a browser-based stopwatch."],["Timer","Run a countdown timer."]]]
+];
+const allTools=[];categories.forEach(([cat,ico,items])=>items.forEach(([name,desc])=>allTools.push({cat,ico,name,desc,id:name.toLowerCase().replace(/[^a-z0-9]+/g,"-")})));
+let currentCat="All", currentTool=null, favs=JSON.parse(localStorage.getItem("toolnex-favs")||"[]");
+const $=id=>document.getElementById(id);
+function toast(msg){$("toast").textContent=msg;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2200)}
+function toolCard(t){return `<button class="tool" data-tool="${t.id}"><span class="ico">${t.ico}</span><strong>${t.name}</strong><small>${t.desc}</small></button>`}
+function render(){let q=$("search").value.toLowerCase();let list=allTools.filter(t=>(currentCat==="All"||t.cat===currentCat)&&(`${t.name} ${t.desc} ${t.cat}`).toLowerCase().includes(q));$("toolGrid").innerHTML=list.map(toolCard).join("");$("count").textContent=`${list.length} tools`; $("listTitle").textContent=currentCat==="All"?"All tools":currentCat;$("empty").classList.toggle("hidden",!!list.length)}
+function show(view){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$(view).classList.add("active");window.scrollTo(0,0)}
+function favGrid(){let list=allTools.filter(t=>favs.includes(t.id));$("favGrid").innerHTML=list.map(toolCard).join("");$("favEmpty").classList.toggle("hidden",!!list.length)}
+document.addEventListener("click",e=>{let b=e.target.closest("[data-tool]");if(b)openTool(b.dataset.tool);});
+document.querySelectorAll(".cat").forEach(b=>b.onclick=()=>{currentCat=b.dataset.cat;document.querySelectorAll(".cat").forEach(x=>x.classList.toggle("active",x===b));render()});
+$("search").oninput=render;$("clearSearch").onclick=()=>{$("search").value="";render()};
+$("back").onclick=()=>show("home");$("favBack").onclick=()=>show("home");$("favBtn").onclick=()=>{favGrid();show("favourites")};
+function field(label,id,placeholder="",type="text"){return `<div class="field"><label for="${id}">${label}</label><input id="${id}" type="${type}" placeholder="${placeholder}"></div>`}
+function area(label,id,placeholder="Paste or type here…"){return `<div class="field"><label>${label}</label><textarea id="${id}" placeholder="${placeholder}"></textarea></div>`}
+function actions(buttons){return `<div class="actions">${buttons.map(([label,fn,cls="btn"])=>`<button class="${cls}" data-action="${fn}">${label}</button>`).join("")}</div>`}
+function output(id="out"){return `<div id="${id}" class="output" aria-live="polite"></div>`}
+function openTool(id){currentTool=allTools.find(t=>t.id===id);if(!currentTool)return;$("toolCategory").textContent=currentTool.cat;$("toolTitle").textContent=currentTool.name;$("toolDesc").textContent=currentTool.desc;$("toolUI").innerHTML=buildUI(currentTool.name);show("toolView");}
+function buildUI(n){
+let a=area("Input","inputText"), o=output(), run=actions([["Run","run","primary"],["Copy result","copy"],["Clear","clear"]]);
+if(["Word Counter","Character Counter"].includes(n))return a+run+o;
+if(n==="Case Converter")return a+`<div class="actions"><button class="btn" data-action="upper">UPPERCASE</button><button class="btn" data-action="lower">lowercase</button><button class="btn" data-action="titlecase">Title Case</button><button class="btn" data-action="sentencecase">Sentence case</button></div>`+o;
+if(["Text Reverser","Remove Extra Spaces","Duplicate Line Remover","Text to Slug"].includes(n))return a+run+o;
+if(n==="Find & Replace")return a+field("Find","findText")+field("Replace with","replaceText")+run+o;
+if(n==="JSON Formatter"||n==="JSON Validator")return a+actions([["Validate / Format","run","primary"],["Copy result","copy"],["Clear","clear"]])+o;
+if(n==="Base64 Encoder"||n==="Base64 Decoder"||n==="URL Encoder"||n==="URL Decoder"||n==="HTML Encoder"||n==="HTML Formatter")return a+run+o;
+if(n.includes("Hash Generator"))return a+actions([["Generate SHA-256","run","primary"],["Copy result","copy"]])+o;
+if(n==="Password Generator")return `<div class="row">${field("Length (8–128)","length","16","number")}${field("How many (1–20)","quantity","1","number")}</div><div class="field"><label><input type="checkbox" id="symbols" checked> Include symbols</label> <label><input type="checkbox" id="numbers" checked> Include numbers</label></div>${actions([["Generate passwords","run","primary"],["Copy result","copy"]])}${o}`;
+if(n==="Password Strength Checker")return field("Password","passwordInput","Enter password","password")+actions([["Check strength","run","primary"]])+o;
+if(n==="Random Number Generator")return `<div class="row">${field("Minimum","min","1","number")}${field("Maximum","max","100","number")}</div>${field("Quantity","quantity","1","number")}${actions([["Generate","run","primary"],["Copy result","copy"]])}${o}`;
+if(n==="UUID Generator"||n==="Random String Generator"||n==="Passphrase Generator")return field("Quantity","quantity","5","number")+actions([["Generate","run","primary"],["Copy result","copy"]])+o;
+if(n==="Age Calculator")return field("Date of birth","dob","","date")+actions([["Calculate age","run","primary"]])+o;
+if(n==="Percentage Calculator")return `<div class="row">${field("Value","v1","200","number")}${field("Percentage","v2","15","number")}</div>${actions([["Calculate","run","primary"]])}${o}`;
+if(n==="GST Calculator")return `<div class="row">${field("Amount (₹)","amount","1000","number")}${field("GST rate (%)","rate","18","number")}</div><div class="field"><label>Mode</label><select id="gstMode"><option value="add">Add GST</option><option value="remove">Remove GST (inclusive amount)</option></select></div>${actions([["Calculate GST","run","primary"]])}${o}`;
+if(n==="BMI Calculator")return `<div class="row">${field("Weight (kg)","weight","65","number")}${field("Height (cm)","height","170","number")}</div>${actions([["Calculate BMI","run","primary"]])}${o}`;
+if(n==="Discount Calculator")return `<div class="row">${field("Original price","price","1000","number")}${field("Discount (%)","discount","20","number")}</div>${actions([["Calculate","run","primary"]])}${o}`;
+if(n==="Date Difference Calculator")return `<div class="row">${field("Start date","date1","","date")}${field("End date","date2","","date")}</div>${actions([["Calculate difference","run","primary"]])}${o}`;
+if(n==="Standard Calculator"||n==="Scientific Calculator")return field("Expression","expr","e.g. (12+8)*3")+actions([["Calculate","run","primary"],["Clear","clear"]])+o+`<p class="note">Scientific functions: sin(), cos(), tan(), sqrt(), log(), abs(), PI. Use JavaScript-style function names.</p>`;
+if(n==="Color Picker")return `<div class="field"><label>Choose a color</label><input id="color" type="color" value="#38bdf8"></div>${actions([["Show color values","run","primary"],["Copy HEX","copy"]])}${o}`;
+if(n==="Color Converter")return field("HEX color","hex","e.g. #38bdf8")+actions([["Convert","run","primary"]])+o;
+if(n==="Unix Timestamp Converter")return field("Unix timestamp (seconds or milliseconds)","timestamp","e.g. 1735689600")+actions([["Convert timestamp","run","primary"],["Use current time","now"]])+o;
+if(n==="My Browser Info"||n==="User Agent Viewer")return actions([["Show browser information","run","primary"]])+o;
+if(n==="IP Address Viewer")return actions([["Check public IP","run","primary"]])+o+`<p class="note">Your IP is requested from api.ipify.org; this tool needs an internet connection.</p>`;
+if(n==="Stopwatch")return `<div id="watch" class="output" style="font-size:32px;text-align:center">00:00:00.0</div>${actions([["Start","start"],["Pause","pause"],["Reset","reset"]])}`;
+if(n==="Timer")return `<div class="row">${field("Minutes","minutes","1","number")}${field("Seconds","seconds","0","number")}</div><div id="timerDisplay" class="output" style="font-size:32px;text-align:center">01:00</div>${actions([["Start","start"],["Pause","pause"],["Reset","reset"]])}`;
+if(n.startsWith("Image")||n==="Favicon Generator")return `<div class="field"><label>Select an image</label><input id="imageFile" type="file" accept="image/*"></div>${n==="Image Resizer"?`<div class="row">${field("Width (px)","imgWidth","800","number")}${field("Height (px)","imgHeight","600","number")}</div>`:""}${n==="Image Cropper"?`<p class="note">Crop uses a centered square crop. For precise crop controls, use a dedicated image editor.</p>`:""}${n==="Image Format Converter"?`<div class="field"><label>Output format</label><select id="imgFormat"><option value="image/png">PNG</option><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option></select></div>`:""}${actions([["Process image","run","primary"],["Download result","download"]])}${output("imgOut")}`;
+if(n==="QR Code Generator")return field("Text or URL","qrText","https://example.com")+actions([["Generate QR","run","primary"],["Download QR","download"]])+`<div id="qrOut" class="output"></div>`;
+if(n==="QR Code Scanner"||n==="Barcode Reader")return `<div class="field"><label>Choose image containing a ${n==="QR Code Scanner"?"QR code":"barcode"}</label><input id="scanFile" type="file" accept="image/*"></div>${actions([["Scan image","run","primary"],["Copy result","copy"]])}${o}`;
+if(n==="Barcode Generator")return field("Barcode content","barcodeText","123456789")+actions([["Generate barcode","run","primary"],["Download barcode","download"]])+`<canvas id="barcodeCanvas"></canvas>`;
+return `<p class="note">This tool is included in the directory. Its browser feature is being prepared for a later update.</p>`;
+}
+let lastResult="",timerInterval=null,watchInterval=null,watchStart=0,watchElapsed=0,timerLeft=0;
+function setOut(s,id="out"){lastResult=String(s);let el=$(id);if(el)el.textContent=lastResult}
+function safeNum(id,def=0){let v=Number($(id)?.value);return Number.isFinite(v)?v:def}
+function copyResult(){if(!lastResult){toast("Nothing to copy");return}navigator.clipboard?.writeText(lastResult).then(()=>toast("Copied")).catch(()=>toast("Clipboard unavailable"))}
+function runTool(){
+let n=currentTool.name,t=$("inputText")?.value||"",r="";
+try{
+switch(n){
+case"Word Counter":r=`Words: ${(t.trim().match(/\S+/g)||[]).length}\nCharacters: ${t.length}\nCharacters (no spaces): ${t.replace(/\s/g,"").length}\nSentences: ${(t.match(/[.!?]+/g)||[]).length}\nParagraphs: ${t.trim()?t.trim().split(/\n\s*\n/).length:0}`;break;
+case"Character Counter":r=`Characters: ${t.length}\nWithout spaces: ${t.replace(/\s/g,"").length}\nBytes (UTF-8): ${new TextEncoder().encode(t).length}`;break;
+case"Text Reverser":r=t.split("").reverse().join("");break;
+case"Remove Extra Spaces":r=t.split("\n").map(x=>x.trim().replace(/\s+/g," ")).filter(Boolean).join("\n");break;
+case"Duplicate Line Remover":r=[...new Set(t.split(/\r?\n/))].join("\n");break;
+case"Text to Slug":r=t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");break;
+case"Find & Replace":r=t.split($("findText").value).join($("replaceText").value);break;
+case"JSON Formatter":case"JSON Validator":{let x=JSON.parse(t);r=n==="JSON Validator"?"Valid JSON ✓":JSON.stringify(x,null,2);break}
+case"Base64 Encoder":r=btoa(unescape(encodeURIComponent(t)));break;
+case"Base64 Decoder":r=decodeURIComponent(escape(atob(t.trim())));break;
+case"URL Encoder":r=encodeURIComponent(t);break;case"URL Decoder":r=decodeURIComponent(t);break;
+case"HTML Encoder":r=t.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));break;
+case"HTML Formatter":r=t.replace(/>\s*</g,">\n<").trim();break;
+case"Password Generator":{let len=Math.max(8,Math.min(128,safeNum("length",16))),q=Math.max(1,Math.min(20,safeNum("quantity",1)));let chars="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";if($("numbers")?.checked)chars+="0123456789";if($("symbols")?.checked)chars+="!@#$%^&*()-_=+[]{};:,.?";let arr=new Uint32Array(len*q);crypto.getRandomValues(arr);r=Array.from({length:q},(_,i)=>Array.from({length:len},(_,j)=>chars[arr[i*len+j]%chars.length]).join("")).join("\\n");break}
+case"Password Strength Checker":{let p=$("passwordInput").value,s=0;s+=p.length>=8;s+=p.length>=12;s+=/[a-z]/.test(p)&&/[A-Z]/.test(p);s+=/\d/.test(p);s+=/[^A-Za-z0-9]/.test(p);r=`Strength: ${["Very weak","Weak","Fair","Good","Strong","Very strong"][s]}\nLength: ${p.length}\nThis is a local estimate, not a security audit.`;break}
+case"Random Number Generator":{let min=safeNum("min"),max=safeNum("max"),q=Math.max(1,Math.min(100,safeNum("quantity",1)));if(max<min)throw Error("Maximum must be greater than or equal to minimum.");r=Array.from({length:q},()=>Math.floor(Math.random()*(max-min+1))+min).join("\n");break}
+case"UUID Generator":r=Array.from({length:Math.max(1,Math.min(100,safeNum("quantity",5)))},()=>crypto.randomUUID()).join("\n");break;
+case"Random String Generator":{let chars="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789",q=Math.max(1,Math.min(100,safeNum("quantity",5)));r=Array.from({length:q},()=>Array.from({length:20},()=>chars[Math.floor(Math.random()*chars.length)]).join("")).join("\n");break}
+case"Passphrase Generator":{let words="amber apple autumn bamboo beacon blue breeze bright cactus candle canyon cherry cloud coral cosmic crystal dawn delta dream eagle earth echo ember fern field flame forest galaxy garden gentle glacier golden harbor hazel island ivory jade jungle kiwi lantern lemon lunar maple meadow melody mist moon moss mountain nectar nova ocean olive orbit paper pebble pepper pine planet plum quiet river rocket saffron shadow silver sky solar sparrow spring stone summer sunset tiger timber velvet violet wave willow winter zephyr".split(" "),q=Math.max(1,Math.min(50,safeNum("quantity",5)));r=Array.from({length:q},()=>Array.from({length:4},()=>words[Math.random()*words.length|0]).join("-")).join("\n");break}
+case"Age Calculator":{let d=new Date($("dob").value),now=new Date();if(!$("dob").value||d>now)throw Error("Enter a valid past date.");let y=now.getFullYear()-d.getFullYear(),m=now.getMonth()-d.getMonth(),days=now.getDate()-d.getDate();if(days<0){m--;days+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}if(m<0){y--;m+=12}r=`Age: ${y} years, ${m} months, ${days} days`;break}
+case"Percentage Calculator":r=`${safeNum("v2")}% of ${safeNum("v1")} = ${(safeNum("v1")*safeNum("v2")/100).toFixed(2)}`;break;
+case"GST Calculator":{let a=safeNum("amount"),rate=safeNum("rate")/100;if($("gstMode").value==="add")r=`Base amount: ₹${a.toFixed(2)}\nGST: ₹${(a*rate).toFixed(2)}\nTotal: ₹${(a*(1+rate)).toFixed(2)}`;else r=`Taxable amount: ₹${(a/(1+rate)).toFixed(2)}\nGST included: ₹${(a-a/(1+rate)).toFixed(2)}`;break}
+case"BMI Calculator":{let h=safeNum("height")/100,w=safeNum("weight");if(h<=0)throw Error("Enter valid height and weight.");let bmi=w/(h*h);r=`BMI: ${bmi.toFixed(1)}\n${bmi<18.5?"Below standard range":bmi<25?"Standard adult range":bmi<30?"Above standard range":"High BMI range"}\nBMI is a screening measure, not a diagnosis.`;break}
+case"Discount Calculator":{let p=safeNum("price"),d=safeNum("discount");r=`You save: ${(p*d/100).toFixed(2)}\nFinal price: ${(p*(1-d/100)).toFixed(2)}`;break}
+case"Date Difference Calculator":{let a=new Date($("date1").value),b=new Date($("date2").value);if(isNaN(a)||isNaN(b))throw Error("Choose both dates.");let days=Math.round(Math.abs(b-a)/86400000);r=`Difference: ${days} days\nApproximately ${(days/7).toFixed(1)} weeks`;break}
+case"Standard Calculator":case"Scientific Calculator":{let e=$("expr").value.replace(/\b(sin|cos|tan|sqrt|log|abs)\(/g,"Math.$1(").replace(/\bPI\b/g,"Math.PI");if(!/^[0-9+\-*/().,%\sA-Za-z]*$/.test(e)||/constructor|window|document|eval|Function/.test(e))throw Error("Expression contains unsupported characters.");let val=Function('"use strict";return ('+e+')')();if(!Number.isFinite(val))throw Error("Invalid calculation.");r=String(val);break}
+case"Color Picker":{let c=$("color").value;r=`HEX: ${c}\nRGB: ${parseInt(c.slice(1,3),16)}, ${parseInt(c.slice(3,5),16)}, ${parseInt(c.slice(5,7),16)}`;break}
+case"Color Converter":{let h=$("hex").value.trim().replace("#","");if(!/^[0-9a-f]{6}$/i.test(h))throw Error("Enter a valid 6-digit HEX color.");let R=parseInt(h.slice(0,2),16),G=parseInt(h.slice(2,4),16),B=parseInt(h.slice(4,6),16);r=`HEX: #${h}\nRGB: rgb(${R}, ${G}, ${B})`;break}
+case"Unix Timestamp Converter":{let v=$("timestamp").value;if(!v)throw Error("Enter a timestamp.");let d=new Date(Number(v)*(v.length<=10?1000:1));if(isNaN(d))throw Error("Invalid timestamp.");r=`Local: ${d.toString()}\nISO: ${d.toISOString()}\nUnix seconds: ${Math.floor(d.getTime()/1000)}`;break}
+case"My Browser Info":case"User Agent Viewer":r=`User agent: ${navigator.userAgent}\nPlatform: ${navigator.platform}\nLanguage: ${navigator.language}\nOnline: ${navigator.onLine}\nScreen: ${screen.width} × ${screen.height}\nViewport: ${innerWidth} × ${innerHeight}\nCookies enabled: ${navigator.cookieEnabled}`;break;
+case"IP Address Viewer":setOut("Checking public IP…");fetch("https://api.ipify.org?format=json").then(x=>x.json()).then(x=>setOut("Public IP: "+x.ip)).catch(()=>setOut("Could not retrieve IP. Check your internet connection."));return;
+case"SHA-256 Hash Generator":case"Hash Generator":{crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(buf=>setOut([...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,"0")).join("")));return}
+default:throw Error("This tool is not available yet.");
+}
+setOut(r);
+}catch(e){setOut("Error: "+e.message)}
+}
+$("toolUI").addEventListener("click",e=>{let a=e.target.closest("[data-action]");if(!a)return;let act=a.dataset.action,n=currentTool.name;
+if(act==="run"){if(n==="QR Code Generator"){let q=$("qrText").value;if(!q){toast("Enter text or URL");return}$("qrOut").innerHTML="";new QRCode($("qrOut"),{text:q,width:220,height:220,colorDark:"#07111c",colorLight:"#ffffff"});lastResult=q;return}
+if(n==="Barcode Generator"){if(!window.bwipjs){toast("Barcode library is still loading");return}try{bwipjs.toCanvas("barcodeCanvas",{bcid:"code128",text:$("barcodeText").value,scale:3,height:12,includetext:true});lastResult=$("barcodeText").value}catch(err){toast(err.message)}return}
+if(n==="QR Code Scanner"||n==="Barcode Reader"){scanImage(n);return}
+if(n.startsWith("Image")||n==="Favicon Generator"){processImage(n);return}runTool()}
+if(act==="copy")copyResult();
+if(act==="clear"){let i=$("inputText");if(i)i.value="";setOut("")}
+if(["upper","lower","titlecase","sentencecase"].includes(act)){let v=$("inputText").value;if(act==="upper")v=v.toUpperCase();if(act==="lower")v=v.toLowerCase();if(act==="titlecase")v=v.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());if(act==="sentencecase")v=v.toLowerCase().replace(/(^\s*\w|[.!?]\s+\w)/g,c=>c.toUpperCase());setOut(v)}
+if(act==="now"){$("timestamp").value=Math.floor(Date.now()/1000);runTool()}
+if(act==="download"){let canvas=$("qrOut")?.querySelector("canvas")||$("barcodeCanvas");if(canvas&&canvas.toDataURL){let a=document.createElement("a");a.href=canvas.toDataURL("image/png");a.download="toolnex-code.png";a.click();return}let img=$("imgOut")?.querySelector("img");if(img){let a=document.createElement("a");a.href=img.src;a.download="toolnex-image.png";a.click()}else toast("Generate an item first")}
+if(act==="start"&&n==="Stopwatch"){if(watchInterval)return;watchStart=Date.now()-watchElapsed;watchInterval=setInterval(()=>{watchElapsed=Date.now()-watchStart;$("watch").textContent=new Date(watchElapsed).toISOString().slice(11,23)},100)}
+if(act==="pause"&&n==="Stopwatch"){clearInterval(watchInterval);watchInterval=null}
+if(act==="reset"&&n==="Stopwatch"){clearInterval(watchInterval);watchInterval=null;watchElapsed=0;$("watch").textContent="00:00:00.0"}
+if(act==="start"&&n==="Timer"){if(timerInterval)return;if(!timerLeft)timerLeft=safeNum("minutes")*60+safeNum("seconds");timerInterval=setInterval(()=>{timerLeft--; $("timerDisplay").textContent=String(Math.floor(timerLeft/60)).padStart(2,"0")+":"+String(timerLeft%60).padStart(2,"0");if(timerLeft<=0){clearInterval(timerInterval);timerInterval=null;toast("Timer finished!")}},1000)}
+if(act==="pause"&&n==="Timer"){clearInterval(timerInterval);timerInterval=null}
+if(act==="reset"&&n==="Timer"){clearInterval(timerInterval);timerInterval=null;timerLeft=safeNum("minutes")*60+safeNum("seconds");$("timerDisplay").textContent=String(Math.floor(timerLeft/60)).padStart(2,"0")+":"+String(timerLeft%60).padStart(2,"0")}
+});
+function processImage(n){let f=$("imageFile")?.files[0];if(!f){toast("Choose an image first");return}let url=URL.createObjectURL(f),im=new Image();im.onload=()=>{let c=document.createElement("canvas"),ctx=c.getContext("2d"),w=im.width,h=im.height;if(n==="Image Resizer"){w=Math.max(1,safeNum("imgWidth",w));h=Math.max(1,safeNum("imgHeight",h))}if(n==="Image Cropper"){let s=Math.min(w,h),sx=(w-s)/2,sy=(h-s)/2;c.width=s;c.height=s;ctx.drawImage(im,sx,sy,s,s,0,0,s,s)}else{c.width=w;c.height=h;ctx.drawImage(im,0,0,w,h)}let type=n==="Image Format Converter"?$("imgFormat").value:"image/png";let data=c.toDataURL(type,n==="Image Compressor"?.72:0.92);$("imgOut").innerHTML=`<img alt="Processed image" style="max-width:100%;max-height:360px" src="${data}"><p class="note">${w} × ${h} · ${(data.length/1024).toFixed(1)} KB (approx.)</p>`;lastResult=data;URL.revokeObjectURL(url)};im.src=url}
+function scanImage(n){let f=$("scanFile").files[0];if(!f){toast("Choose an image first");return}let im=new Image(),url=URL.createObjectURL(f);im.onload=()=>{let c=document.createElement("canvas"),ctx=c.getContext("2d");c.width=im.width;c.height=im.height;ctx.drawImage(im,0,0);let data=ctx.getImageData(0,0,c.width,c.height);if(n==="QR Code Scanner"&&window.jsQR){let code=jsQR(data.data,data.width,data.height);setOut(code?code.data:"No QR code found.")}else setOut("Barcode decoding is not available in this build/browser. Try a clear QR image with QR Code Scanner.");URL.revokeObjectURL(url)};im.src=url}
+$("toolUI").addEventListener("change",e=>{if(e.target.id==="passwordInput"){}})
+document.addEventListener("click",e=>{if(e.target.closest("#toolTitle"))return});
+document.addEventListener("click",e=>{let tool=e.target.closest(".tool");if(tool&&currentTool){let id=tool.dataset.tool; if(id){/* opened by delegated handler */}}});
+$("toolUI").addEventListener("dblclick",()=>{});
+$("favBtn").addEventListener("contextmenu",e=>e.preventDefault());
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("toolView").classList.contains("active"))show("home")});
+const originalOpenTool=openTool;
+openTool=function(id){let t=allTools.find(x=>x.id===id);if(!t)return;originalOpenTool(id);let old=$("toolTitle").textContent;let isFav=favs.includes(id);let f=document.createElement("button");f.className="btn";f.style.marginTop="12px";f.textContent=isFav?"★ Remove favourite":"☆ Add favourite";f.onclick=()=>{favs=isFav?favs.filter(x=>x!==id):[...favs,id];localStorage.setItem("toolnex-favs",JSON.stringify(favs));toast(isFav?"Removed from favourites":"Added to favourites");f.textContent=isFav?"☆ Add favourite":"★ Remove favourite";isFav=!isFav};$("toolUI").prepend(f)};
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+let deferredPrompt;$("installBtn").onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$("installBtn").classList.add("hidden")}};
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;$("installBtn").classList.remove("hidden")});
+render();
+</script></body></html>
